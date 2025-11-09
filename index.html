@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rural Healthcare Assistance</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f0fff0;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(to right, #4caf50, #8bc34a);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+
+    nav {
+      background-color: #388e3c;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 12px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffff00;
+    }
+
+    section {
+      padding: 40px;
+      text-align: center;
+    }
+
+    .intro {
+      background-color: #e8f5e9;
+      padding: 40px;
+      border-radius: 12px;
+      margin: 20px auto;
+      width: 80%;
+    }
+
+    .intro img {
+      width: 80%;
+      max-width: 500px;
+      border-radius: 15px;
+      margin-top: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      width: 280px;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    footer {
+      background-color: #4caf50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #8bc34a;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      margin-top: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #558b2f;
+    }
+
+    /* Popup Styles */
+    .popup {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .popup-content {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 400px;
+      text-align: left;
+      animation: fadeIn 0.5s;
+    }
+
+    .popup-content h3 {
+      text-align: center;
+      color: #4caf50;
+    }
+
+    .popup-content input,
+    .popup-content select,
+    .popup-content textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .popup-content button {
+      width: 48%;
+      margin: 5px 1%;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .intro {
+        width: 95%;
+        padding: 20px;
+      }
+      .card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>🌿 Rural Healthcare Assistance 🌾</header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#book">Book Appointment</a>
+    <a href="#advice">Medical Advice</a>
+    <a href="#resources">Health Resources</a>
+  </nav>
+
+  <section id="home">
+    <div class="intro">
+      <h2>Connecting Rural Communities to Quality Healthcare</h2>
+      <p>Our platform helps farmers and villagers easily connect with doctors, book appointments, and access reliable health information — bridging the gap between rural areas and medical facilities.</p>
+      <img src="https://cloud.soliant.com/uploads/2023/11/healthcare-in-rural-areas-2.png" alt="Healthcare in rural areas">
+    </div>
+  </section>
+
+  <section id="book">
+    <h2>🩺 Book an Appointment</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://medkare.co/wp-content/uploads/2021/05/Online-Counsultation-1024x1024.png" alt="Doctor consultation">
+        <h3>Online Consultation</h3>
+        <p>Book a video or phone consultation with qualified doctors available 24/7.</p>
+        <button onclick="openPopup('booking')">Book Now</button>
+      </div>
+
+      <div class="card">
+        <img src="https://www.motherhoodindia.com/wp-content/uploads/2021/09/Contact-page-Book-an-Appointment_Mobile-banner_578X364-px-02.jpg" alt="Clinic appointment">
+        <h3>Clinic Visit</h3>
+        <p>Find the nearest healthcare center or mobile clinic in your rural area.</p>
+        <button onclick="openPopup('booking')">Book Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form Popup -->
+  <div id="bookingPopup" class="popup">
+    <div class="popup-content">
+      <h3>📝 Booking Details</h3>
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" placeholder="Enter your full name">
+
+      <label for="age">Age:</label>
+      <input type="number" id="age" placeholder="Enter your age">
+
+      <label for="contact">Contact Number:</label>
+      <input type="tel" id="contact" placeholder="Enter your phone number">
+
+      <label for="type">Appointment Type:</label>
+      <select id="type">
+        <option>Online Consultation</option>
+        <option>Clinic Visit</option>
+      </select>
+
+      <label for="hospital">Select Hospital:</label>
+      <select id="hospital">
+        <option value="">-- Choose a Hospital --</option>
+        <option>Sanjivani Hospital</option>
+        <option>Dr. Date Clinic</option>
+        <option>Dr. K N Ambare Hospital</option>
+        <option>Rural Hospital</option>
+        <option>KIMS Kingsway Hospital</option>
+      </select>
+
+      <label for="date">Preferred Date:</label>
+      <input type="date" id="date">
+
+      <div style="text-align:center;">
+        <button onclick="submitBooking()">Submit</button>
+        <button onclick="closePopup()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ask Doctor Popup -->
+  <div id="doctorPopup" class="popup">
+    <div class="popup-content">
+      <h3>💬 Ask a Doctor</h3>
+      <label for="issue">Select Your Health Issue:</label>
+      <select id="issue">
+        <option value="">-- Choose an issue --</option>
+        <option>Fever</option>
+        <option>Cough</option>
+        <option>Cold</option>
+        <option>Headache</option>
+        <option>Other</option>
+      </select>
+      
+      <label for="details">Describe your symptoms:</label>
+      <textarea id="details" rows="4" placeholder="Type your symptoms here..."></textarea>
+
+      <div style="text-align:center;">
+        <button onclick="submitDoctorQuery()">Submit</button>
+        <button onclick="closePopup()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="advice">
+    <h2>💬 Get Medical Advice</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://cdn-thewellnesscorner.s3.amazonaws.com/twc-web-images/template/Askdoctor.jpg" alt="Ask a doctor">
+        <h3>Ask a Doctor</h3>
+        <p>Submit your health query and receive expert advice within hours.</p>
+        <button onclick="openPopup('doctor')">Ask Now</button>
+      </div>
+
+      <div class="card">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.gNqf6NxzZWXsf55jmmWUtgHaE8?pid=Api&P=0&h=180" alt="Nutrition tips">
+        <h3>Nutrition & Wellness</h3>
+        <p>Get tips on diet, hygiene, and preventive care suitable for rural lifestyles.</p>
+        <button>Learn More</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="resources">
+    <h2>📚 Health Resources</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.jcUswXmLE8TiEIOpKPTU9wHaEK?pid=Api&P=0&h=180" alt="Health camp">
+        <h3>Local Health Camps</h3>
+        <p>Stay updated on free health check-ups and vaccination drives near you.</p>
+        <button onclick="openPopup('camp')">View Schedule</button>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/61RHyUXyo7L.jpg" alt="First aid">
+        <h3>First Aid Guides</h3>
+        <p>Learn essential first aid steps to handle common farm and household injuries.</p>
+        <button>Read Guide</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🏥 Health Camp Details Popup -->
+  <div id="campPopup" class="popup">
+    <div class="popup-content">
+      <h3>🏥 Upcoming Health Camps</h3>
+      <table style="width:100%; border-collapse: collapse;">
+        <tr style="background-color:#4caf50; color:white;">
+          <th style="padding:8px;">Camp Name</th>
+          <th style="padding:8px;">Place</th>
+          <th style="padding:8px;">Location</th>
+        </tr>
+        <tr>
+          <td style="padding:8px;">Village Wellness Camp</td>
+          <td style="padding:8px;">Kalmeshwar</td>
+          <td style="padding:8px;"><a href="https://maps.app.goo.gl/zgULH7Pu8Gmdi27N9" target="_blank">View Map</a></td>
+        </tr>
+        <tr style="background-color:#f1f8e9;">
+          <td style="padding:8px;">Healthy Heart Drive</td>
+          <td style="padding:8px;">Shree Hospital</td>
+          <td style="padding:8px;"><a href="https://maps.app.goo.gl/GGZj2WGdpoCmZaMf9" target="_blank">View Map</a></td>
+        </tr>
+        <tr>
+          <td style="padding:8px;">Healthcare Checkup Camp</td>
+          <td style="padding:8px;">S.B. Jain College</td>
+          <td style="padding:8px;"><a href="https://maps.app.goo.gl/Wa4LPxSnYaqGCJoWA" target="_blank">View Map</a></td>
+        </tr>
+      </table>
+      <div style="text-align:center; margin-top:15px;">
+        <button onclick="closePopup()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Rural Healthcare Assistance | Empowering Rural Health 🌻
+  </footer>
+
+  <script>
+    function openPopup(type) {
+      if (type === 'booking') {
+        document.getElementById('bookingPopup').style.display = 'flex';
+      } else if (type === 'doctor') {
+        document.getElementById('doctorPopup').style.display = 'flex';
+      } else if (type === 'camp') {
+        document.getElementById('campPopup').style.display = 'flex';
+      }
+    }
+
+    function closePopup() {
+      document.getElementById('bookingPopup').style.display = 'none';
+      document.getElementById('doctorPopup').style.display = 'none';
+      document.getElementById('campPopup').style.display = 'none';
+    }
+
+    function submitBooking() {
+      alert('✅ Booking submitted successfully! Our healthcare team will contact you soon.');
+      closePopup();
+    }
+
+    function submitDoctorQuery() {
+      const issue = document.getElementById('issue').value;
+      const details = document.getElementById('details').value;
+      if (!issue) {
+        alert('⚠ Please select a health issue.');
+        return;
+      }
+      alert(`🩺 Your query about "${issue}" has been sent successfully!\nOur doctor will reply soon.`);
+      closePopup();
+    }
+  </script>
+
+</body>
+</html>
